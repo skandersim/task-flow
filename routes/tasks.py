@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, session, jsonify
 from db import get_user_tasks, add_task, delete_task, edit_task, update_task_status, update_level
+from datetime import datetime
 
 tasks_bp = Blueprint('tasks', __name__)
 
@@ -22,8 +23,15 @@ def new_tasks():
 
     title = request.form.get('title')
     description = request.form.get('description')
-    due_date = request.form.get('due_date')
-    due_time = request.form.get('due_time')
+    date_text = (request.form.get('due_date') or '').strip()
+    time_text = (request.form.get('due_time') or '').strip()
+
+    try:
+        due_date = datetime.strptime(date_text, '%d.%m.%Y').date() if date_text else None
+        due_time = datetime.strptime(time_text, '%H:%M').time() if time_text else None
+    except ValueError:
+        return 'Введите дату как ДД.ММ.ГГГГ, а время как ЧЧ:ММ', 400
+    
     priority = request.form.get('priority')
     hobbies = request.form.get('hobbies')
     status = request.form.get('status') or 'not-started'
