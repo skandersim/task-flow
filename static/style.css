@@ -54,6 +54,11 @@ body.landing-page {
     flex-direction: column;
 }
 
+* {scrollbar-width: thin; scrollbar-color: #8b73e6 transparent;}
+*::-webkit-scrollbar {width: 8px; height: 8px;}
+*::-webkit-scrollbar-track {background: transparent;}
+*::-webkit-scrollbar-thumb {background: #8b73e6; border: 2px solid transparent; border-radius: 999px; background-clip: padding-box;}
+
 /* отключаем оранжевые светящиеся пятна на фоне для светлой темы*/
 body.light-theme::before,
 body.light-theme::after {
